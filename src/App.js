@@ -1,4 +1,3 @@
-'use client';
 import { useState, useEffect } from 'react';
 import { AboutMe } from './components/AboutMe/AboutMe';
 import { Contact } from './components/ContactMe/Contact';
