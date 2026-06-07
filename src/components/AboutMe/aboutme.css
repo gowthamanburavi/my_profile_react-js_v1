@@ -3,9 +3,14 @@
   text-align: justify;
   width: min(75%, 70ch);
   height: auto;
-  background-color: #ffffff;
+  background-color: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--text-color);
   border-radius: 11px;
-  box-shadow: 0 3px 10px var(--primary-shadow);
+  box-shadow: 0 8px 32px var(--card-shadow);
+  border: 1px solid var(--card-border);
   padding: 20px;
   margin: 0 auto 2rem;
+  transition: all 0.3s ease;
 }

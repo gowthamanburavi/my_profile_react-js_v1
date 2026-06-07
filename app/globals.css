@@ -1,0 +1,9 @@
+@import "../src/App.css";
+@import "../src/components/AboutMe/aboutme.css";
+@import "../src/components/ContactMe/contactme.css";
+@import "../src/components/Footer/footer.css";
+@import "../src/components/Header/header.css";
+@import "../src/components/Navigation/navbar.css";
+@import "../src/components/Projects/projects.css";
+@import "../src/components/Skills/skills.css";
+@import "../src/components/Timeline/timeline.css";

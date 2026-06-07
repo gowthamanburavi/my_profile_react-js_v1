@@ -4,13 +4,16 @@
   margin: 0 auto;
   margin-bottom: 1rem;
   padding: 1rem;
+  background-color: var(--card-bg);
+  color: var(--text-color);
   border-radius: 11px;
-  box-shadow: 0 3px 10px var(--secondary-shadow);
+  box-shadow: 0 3px 10px var(--card-shadow);
+  transition: all 0.3s ease;
 }
 .contact-form-container label {
   line-height: 2.7em;
   font-weight: var(--bold-font);
-  color: #000000;
+  color: var(--text-color);
 }
 
 .contact-form-container textarea {
@@ -20,36 +23,45 @@
 
 .contact-form-container .input-field {
   width: 100%;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  border-radius: 5px;
-  border: none;
-  border: 2px outset #000000;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background-color: var(--input-bg);
+  color: var(--text-color);
   font-size: 0.875rem;
   outline: none;
+  transition: all 0.3s ease;
+}
+
+.contact-form-container .input-field:focus {
+  border-color: var(--heading-color);
+  box-shadow: 0 0 0 3px rgba(144, 202, 249, 0.2);
 }
 
 .input-field::placeholder {
-  padding: 1rem;
-  color: #000000;
+  color: var(--text-color);
+  opacity: 0.5;
 }
 .submit-btn {
-  width: 35%;
+  width: 100%;
+  max-width: 200px;
   text-align: center;
-  padding: 10px;
-  margin: 10px 150px;
-  background-color: #fff;
-  border: 2px solid #000000;
-  border-radius: 10px;
+  padding: 12px;
+  margin: 20px auto;
+  display: block;
+  background-color: var(--heading-color);
+  color: #121212;
+  border: none;
+  border-radius: 25px;
   font-size: 1rem;
   font-weight: var(--bold-font);
+  transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 .submit-btn:hover {
-  transform: scale(1.02);
-  border: 2px solid var(--primary-color);
-  color: var(--primary-color);
-  cursor: pointer;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(144, 202, 249, 0.4);
 }
 @media screen and (max-width: 420px) {
   .contact-form-container {
