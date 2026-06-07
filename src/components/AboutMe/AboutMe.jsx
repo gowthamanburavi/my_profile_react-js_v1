@@ -1,17 +1,18 @@
-import React from 'react'
-import "./aboutme.css"
-
 export const AboutMe = () => {
     return (
         <div>
             {/* <!-- About me --> */}
-            <section class="about" id="about">
-                <h1 class="topic-heading">About Me</h1>
-                <article class="about-me">
-                    <p>Web / UI developer with 3+ years experience developing people centric,
-                        attractive ad intutive interfaces to maximize user experience.</p>
-                    <p>Believer in the cycle of curiosity, hunger, learning, knowledge and wisdom.</p>
-                </article>
+            <section className="about" id="about">
+                <h1 className="topic-heading">About Me</h1>
+                <div className="about-me">
+                    <p>
+                        Accomplished Frontend Developer specializing in React, TypeScript, and Redux, with a proven ability to enhance application performance by up to 40% and boost user satisfaction by 50% through strategic code optimization and reusable component design.
+                    </p>
+                    <br />
+                    <p>
+                        I am a collaborative leader focused on agile methodologies and delivering scalable, user-centric solutions. Believer in the cycle of curiosity, hunger, learning, knowledge and wisdom.
+                    </p>
+                </div>
             </section>
         </div>
     )

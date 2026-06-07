@@ -1,82 +1,179 @@
-/* Header */
+/* Header Overhaul */
+.header-section {
+  position: relative;
+  overflow: hidden;
+  padding: 8rem 2rem 4rem; /* Increased top padding for fixed navbar */
+}
+
+.header-mesh-gradient {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 50%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(227, 108, 10, 0.1) 0%, transparent 70%);
+  filter: blur(60px);
+  z-index: -1;
+}
+
 .header {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 3rem;
 }
-.header > * {
-  flex-basis: 50%;
+
+.header-intro {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.achievement-badges {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.badge {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 10px var(--card-shadow);
+  color: var(--blue-1);
+}
+
+.header-intro h1 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.header-intro strong {
+  font-size: 4.5rem;
+}
+
+.header-value-statement {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 50ch;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.chip {
+  background: rgba(54, 95, 145, 0.1);
+  color: var(--blue-1);
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(54, 95, 145, 0.2);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.cta-btn {
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.primary-cta {
+  background: var(--brown-1);
+  color: #ffffff;
+  box-shadow: 0 10px 20px rgba(148, 54, 52, 0.3);
+}
+
+.primary-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(148, 54, 52, 0.4);
+}
+
+.header-image-container {
+  position: relative;
+  flex: 0 0 auto;
 }
 
 .header-image {
-  max-height: 80%;
-  max-width: 80%;
-  object-fit: contain;
-  margin-top: 1rem;
-  margin-left: 5rem;
-}
-figcaption {
-  visibility: hidden;
-}
-.header-intro {
-  margin: 0rem 1rem 0 1rem;
-}
-.header-intro h1 {
-  font-size: 2rem;
-}
-.header-intro strong {
-  font-size: 4rem;
-  line-height: 1;
-}
-.header-social-logos {
-  margin-top: 0.5rem;
-}
-.header-social-logos *:hover {
-  transform: scale(1.2);
+  max-width: 450px;
+  height: auto;
+  border-radius: 20px;
+  -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
 }
 
-@media screen and (min-width: 800px) {
+.floating-badge {
+  position: absolute;
+  bottom: 10%;
+  right: -5%;
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  padding: 1rem;
+  border-radius: 15px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 10px 30px var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.experience-badge strong {
+  font-size: 1.5rem;
+  color: var(--orange-1);
+}
+
+.experience-badge span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+@media screen and (min-width: 900px) {
   .header {
-    display: flex;
     flex-direction: row;
-    /* justify-content: space-between; */
-    align-items: center;
+    justify-content: space-between;
+    text-align: left;
   }
-  .header-image-container {
-    -webkit-order: 1;
-    order: 1;
-  }
-  .header-image {
-    height: 85%;
-    width: 85%;
-    object-fit: contain;
-    position: relative;
-    right: 12%;
-    /* justify-content: start; */
-  }
-  .header-intro {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    left: 8%;
-  }
+}
+
+@media screen and (max-width: 600px) {
   .header-intro strong {
     font-size: 3rem;
-    line-height: 1;
   }
-}
-
-@media screen and (max-width: 420px) {
-  .header-intro h1 {
-    font-size: 1.5rem;
+  .header-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
   }
-  .header-intro strong {
-    font-size: 2.5rem;
-    line-height: 1;
-  }
-  .header-image {
-    max-height: 110%;
-    max-width: 110%;
+  .achievement-badges {
+    flex-wrap: wrap;
   }
 }

@@ -1,19 +1,18 @@
 import React from 'react'
-import "./navbar.css"
 
-export const NavBar = () => {
+export const NavBar = ({ theme, toggleTheme }) => {
     return (
-        <div>
-            {/* <!-- Navigation --> */}
-            <nav class="navbar ">
-                <h1 class="nav-logo">&#10092;&#10100; Gowtham &#10101;&#10093;</h1>
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
+        <nav className="navbar">
+            <h1 className="nav-logo">&#10092;&#10100; Gowtham &#10101;&#10093;</h1>
+            <div className="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+                <button className="theme-toggle-btn" onClick={toggleTheme}>
+                    {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
+                </button>
+            </div>
+        </nav>
     )
 }

@@ -5,7 +5,20 @@
   --normal-font: 400;
   --bold-font: 700;
   --bolder-font: 900;
-  /* ===== Font colors ===== */
+  
+  /* ===== Theme variables (Light Mode) ===== */
+  --bg-color: #ffffff;
+  --text-color: #333333;
+  --card-bg: #ffffff;
+  --card-shadow: rgba(139, 142, 175, 0.3);
+  --card-border: rgba(0, 0, 0, 0.1);
+  --glass-blur: blur(0px);
+  --nav-bg: #ffffff;
+  --nav-shadow: rgba(0, 0, 0, 0.1);
+  --heading-color: #365f91;
+  --input-bg: #ffffff;
+  
+  /* ===== Original Font colors ===== */
   --orange-1: #e36c0a;
   --brown-1: #943634;
   --blue-1: #365f91;
@@ -14,6 +27,23 @@
   --secondary-color: #ff7235;
   --primary-shadow: #8b8eaf;
   --secondary-shadow: #a17a69;
+}
+
+[data-theme='dark'] {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --card-bg: rgba(30, 30, 30, 0.7);
+  --card-shadow: rgba(0, 0, 0, 0.4);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(12px);
+  --nav-bg: rgba(18, 18, 18, 0.8);
+  --nav-shadow: rgba(0, 0, 0, 0.5);
+  --heading-color: #90caf9;
+  --input-bg: #1e1e1e;
+  
+  --brown-1: #ffab91;
+  --blue-1: #90caf9;
+  --primary-color: #ffab91;
 }
 
 /* CSS Resets */
@@ -40,13 +70,16 @@ body {
   font-family: var(--font-family);
   font-size: var(--normal-font);
   line-height: 1.5;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 .topic-heading {
   font-size: 2.5rem;
   font-variant: small-caps;
   text-align: center;
-  color: var(--blue-1);
+  color: var(--heading-color);
   margin-top: 1rem;
   margin-bottom: 1rem;
 }
@@ -66,4 +99,9 @@ body {
   );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  transition: all 0.3s ease;
+}
+
+[data-theme='dark'] .rainbow-text {
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
 }
